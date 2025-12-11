@@ -158,7 +158,7 @@
 		<?php while( have_rows('result-blocks-special')) : the_row(); ?>
 
 			<?php if( get_row_layout() == 'result-block_special' ): ?>
-					<div class="experts__achievements" style="margin-top: 60px">
+					<div class="experts__achievements" style="margin-top: 60px" style="display:none;">
 						<h4 class="experts__result-name text text--medium text--primary text--w-medium">
 							<?= get_sub_field('title_special'); ?>
 						</h4>
