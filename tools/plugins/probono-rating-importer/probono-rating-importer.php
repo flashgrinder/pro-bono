@@ -26,6 +26,9 @@ function pbri_norm($value) {
 function pbri_clean($value) {
 	return preg_replace('/\s+/u', ' ', trim(wp_strip_all_tags((string) $value)));
 }
+function pbri_draft_slug($year, $name) {
+	return 'pbri-' . hash('sha256', (string) $year . ':' . pbri_norm($name));
+}
 function pbri_key($id) { return 'pbri_job_' . preg_replace('/[^a-f0-9]/', '', $id); }
 function pbri_job($id) {
 	$job = get_transient(pbri_key($id));
@@ -60,7 +63,7 @@ function pbri_year_lock($year, $id) {
 function pbri_existing($year) {
 	$posts = get_posts(['post_type' => PBRI_TYPE, 'post_status' => ['publish', 'pending', 'draft', 'future', 'private'], 'posts_per_page' => -1, 'tax_query' => [['taxonomy' => PBRI_TAX, 'field' => 'term_id', 'terms' => [$year]]]]);
 	$map = [];
-	foreach ($posts as $post) { $map[pbri_norm($post->post_title)][] = ['id' => $post->ID, 'excerpt' => $post->post_excerpt]; }
+	foreach ($posts as $post) { $map[pbri_norm($post->post_title)][] = ['id' => $post->ID, 'excerpt' => $post->post_excerpt, 'status' => $post->post_status, 'slug' => $post->post_name]; }
 	return $map;
 }
 function pbri_headers($row) {
@@ -166,7 +169,8 @@ add_action('wp_ajax_pbri_preview', function () {
 		$item = $rows[0];
 		foreach ($rows as $row) { if ($row['nomination'] !== '') { $item['nomination'] = $row['nomination']; break; } }
 		if (count($rows) > 1) { $duplicates += count($rows) - 1; $counts['duplicates'] += count($rows) - 1; foreach (array_slice($rows, 1) as $row) { $display[$row['line']]['action'] = 'skip'; $display[$row['line']]['reason'] = 'Дубликат в файле'; $issues[] = ['line' => $row['line'], 'reason' => 'Дубликат в файле']; } }
-		$item['action'] = !$db ? 'create' : (($job['mode'] === 'update' && $item['nomination'] !== '' && $db[0]['excerpt'] !== $item['nomination']) ? 'update' : 'skip');
+		$recoverable = count($db) === 1 && $db[0]['status'] === 'draft' && $db[0]['slug'] === pbri_draft_slug($job['year'], $item['name']);
+		$item['action'] = !$db ? 'create' : (($recoverable || ($job['mode'] === 'update' && $item['nomination'] !== '' && $db[0]['excerpt'] !== $item['nomination'])) ? 'update' : 'skip');
 		$display[$item['line']]['action'] = $item['action'];
 		$counts[$item['action']]++; $actions[] = $item;
 	}
@@ -187,11 +191,30 @@ add_action('wp_ajax_pbri_batch', function () {
 		if (!pbri_year_lock($job['year'], $id)) { wp_send_json_error('Для этого года уже выполняется импорт. Дождитесь окончания или истечения срока задания.', 409); }
 		$job['state'] = 'running'; pbri_save($id, $job);
 		$existing = pbri_existing($job['year']); $end = min($cursor + 50, count($job['items']));
+		$slugs = [];
+		foreach (array_slice($job['items'], $cursor, $end - $cursor) as $row) { $slugs[] = pbri_draft_slug($job['year'], $row['name']); }
+		$drafts = $slugs ? get_posts(['post_type' => PBRI_TYPE, 'post_status' => 'draft', 'posts_per_page' => -1, 'post_name__in' => $slugs]) : [];
+		$recoverable_drafts = [];
+		foreach ($drafts as $draft) { $recoverable_drafts[$draft->post_name][] = $draft; }
 		for ($i = $cursor; $i < $end; $i++) {
 			$item = $job['items'][$i]; $matches = $existing[pbri_norm($item['name'])] ?? []; $result = 'skip';
-			if (count($matches) > 1) { $result = 'errors'; $job['issues'][] = ['line' => $item['line'], 'reason' => 'Несколько совпадений в базе']; }
+			$slug = pbri_draft_slug($job['year'], $item['name']); $draft_candidates = $recoverable_drafts[$slug] ?? [];
+			if (count($matches) > 1 || count($draft_candidates) > 1 || ($draft_candidates && $matches && (int) $draft_candidates[0]->ID !== (int) $matches[0]['id'])) { $result = 'errors'; $job['issues'][] = ['line' => $item['line'], 'reason' => 'Несколько совпадений в базе']; }
+			elseif ($draft_candidates) {
+				$draft = $draft_candidates[0]; $draft_years = wp_get_object_terms($draft->ID, PBRI_TAX, ['fields' => 'ids']);
+				if (pbri_norm($draft->post_title) !== pbri_norm($item['name']) || is_wp_error($draft_years) || count($draft_years) > 1 || ($draft_years && (int) $draft_years[0] !== (int) $job['year'])) {
+					$result = 'errors'; $job['issues'][] = ['line' => $item['line'], 'reason' => 'Невозможно безопасно восстановить черновик'];
+				} else {
+					$assigned = wp_set_object_terms($draft->ID, [$job['year']], PBRI_TAX, false);
+					$changes = ['ID' => $draft->ID, 'post_status' => 'publish'];
+					if ($job['mode'] === 'update' && $item['nomination'] !== '') { $changes['post_excerpt'] = $item['nomination']; }
+					$published = !is_wp_error($assigned) && has_term($job['year'], PBRI_TAX, $draft->ID) ? wp_update_post($changes, true) : false;
+					if (!$published || is_wp_error($published)) { $result = 'errors'; $job['issues'][] = ['line' => $item['line'], 'reason' => 'Не удалось восстановить черновик']; }
+					else { $result = $matches ? 'update' : 'create'; }
+				}
+			}
 			elseif (!$matches) {
-				$post_id = wp_insert_post(['post_type' => PBRI_TYPE, 'post_status' => 'draft', 'post_title' => $item['name'], 'post_excerpt' => $item['nomination'] ?: 'Рейтинг'], true);
+				$post_id = wp_insert_post(['post_type' => PBRI_TYPE, 'post_status' => 'draft', 'post_name' => $slug, 'post_title' => $item['name'], 'post_excerpt' => $item['nomination'] ?: 'Рейтинг'], true);
 				if (!is_wp_error($post_id)) {
 					$terms = wp_set_object_terms($post_id, [$job['year']], PBRI_TAX, false);
 					if (!is_wp_error($terms) && has_term($job['year'], PBRI_TAX, $post_id)) { $published = wp_update_post(['ID' => $post_id, 'post_status' => 'publish'], true); }
