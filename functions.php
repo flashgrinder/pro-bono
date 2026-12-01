@@ -12,5 +12,7 @@
 	include_once(__DIR__ . '/inc/post-type_cases.php');
 	/* Post type - Nominations-list */
 	include_once(__DIR__ . '/inc/post-type_nominations-list.php');
+	/* Rating years for the nominations list */
+	include_once(__DIR__ . '/inc/rating-years.php');
 	/* Taxonomies */
 	include_once(__DIR__ . '/inc/taxonomies.php');
