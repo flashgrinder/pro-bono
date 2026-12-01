@@ -151,6 +151,9 @@
 	});
 
 	add_action('admin_menu', function () {
+		if (get_option(PRO_BONO_RATING_YEAR_MIGRATION_OPTION)) {
+			return;
+		}
 		add_submenu_page(
 			'edit.php?post_type=nominations-list',
 			'Миграция рейтинга 2025',
