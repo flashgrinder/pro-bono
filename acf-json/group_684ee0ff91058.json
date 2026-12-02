@@ -436,6 +436,30 @@
             "selected": 0
         },
         {
+            "key": "field_693c0001a8b1c",
+            "label": "Год рейтинга",
+            "name": "rating_year",
+            "aria-label": "",
+            "type": "taxonomy",
+            "instructions": "Выберите год, участники которого будут показаны в таблице на этой странице.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "taxonomy": "rating_year",
+            "add_term": 0,
+            "save_terms": 0,
+            "load_terms": 0,
+            "return_format": "id",
+            "field_type": "select",
+            "allow_null": 1,
+            "multiple": 0,
+            "allow_in_bindings": 0
+        },
+        {
             "key": "field_693b0a2a0dc68",
             "label": "Название блока",
             "name": "nominations-table_title",
@@ -563,5 +587,5 @@
     "description": "Настройки - Результаты рейтинга",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1765477453
+    "modified": 1796112000
 }

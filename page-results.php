@@ -227,6 +227,9 @@
 
 <?php
 	global $post;
+	$rating_year = get_field('rating_year');
+	$rating_year_id = is_object($rating_year) ? $rating_year->term_id : (int) $rating_year;
+	$rating_year_term = $rating_year_id ? get_term($rating_year_id, 'rating_year') : null;
 	$post_list = new WP_Query(array(
 		'post_type'        => 'nominations-list',
 		'posts_per_page'   => -1,
@@ -234,6 +237,15 @@
 		'paged'            => get_query_var('paged'),
 		'orderby'          => 'title', // ← сортировка по заголовку
 		'order'            => 'ASC',   // ← по возрастанию (А → Я)
+		'tax_query'        => $rating_year_term && !is_wp_error($rating_year_term) ? [[
+			'taxonomy' => 'rating_year',
+			'field'    => 'term_id',
+			'terms'    => [$rating_year_term->term_id],
+		]] : [[
+			'taxonomy' => 'rating_year',
+			'field'    => 'term_id',
+			'terms'    => [0],
+		]],
 		'suppress_filters' => true
 	));
 
@@ -254,9 +266,10 @@
 				<input class="nominations__table-search" type="text" id="searchSurname" placeholder="Поиск по фамилии..." />
 				<div class="nominations__table" id="nominationsTable">
 					<?php while( $post_list->have_posts() ) : $post_list->the_post(); ?>
+						<?php $nomination = trim(get_the_excerpt()); ?>
 						<div class="nominations__table-item">
 							<div class="nominations__table-item-result text text--medium text--primary text--w-medium">
-								<?php the_excerpt(); ?>
+								<?php echo esc_html($nomination ?: 'Рейтинг'); ?>
 							</div>
 							<div class="nominations__table-item-name text text--medium text--primary text--w-medium">
 								<?php the_title(); ?>
