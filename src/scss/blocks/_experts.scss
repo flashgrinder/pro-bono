@@ -254,6 +254,7 @@
 .experts__nomination-grid {
 	display: grid;
 	grid-template-columns: repeat(4, minmax(0, 1fr));
+	align-items: start;
 	gap: 60px 20px;
 	margin-top: 60px;
 
@@ -298,7 +299,38 @@
 }
 
 .experts.experts--winners .experts__nomination-grid .experts__items {
-	padding-bottom: 20px;
+	padding-bottom: 0;
+	border-bottom: 0;
+}
+
+.experts__nomination-grid .experts__items {
+	align-items: start;
+}
+
+.experts__nomination-grid .experts__result-name {
+	display: flex;
+	align-items: center;
+	text-align: left;
+}
+
+@supports (grid-template-rows: subgrid) {
+	@include from(769px) {
+		.experts__nomination-grid .experts__achievements {
+			display: grid;
+			grid-row: span 2;
+			grid-template-rows: subgrid;
+			row-gap: 20px;
+			align-self: stretch;
+		}
+
+		.experts__nomination-grid .experts__result-name {
+			margin-bottom: 0;
+		}
+
+		.experts__nomination-grid .experts__items {
+			align-self: start;
+		}
+	}
 }
 
 .experts__nomination-grid .experts__item,
