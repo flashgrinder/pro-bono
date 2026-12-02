@@ -67,9 +67,15 @@
 			foreach (['result-blocks' => 'achievements_man', 'result-blocks-special' => 'experts_special'] as $block => $field) {
 				$rows = get_field($block, $page->ID);
 				if (!is_array($rows)) { continue; }
-				foreach ($rows as $row) {
-					if (!is_array($row) || empty($row[$field])) { continue; }
-					foreach ((array) $row[$field] as $expert) {
+				foreach ($rows as $index => $row) {
+					if (!is_array($row)) { continue; }
+					if ($block === 'result-blocks-special') {
+						$entries = pb_special_entries($page->ID, $index, $row['experts_special'] ?? [], $row['special_winners'] ?? []);
+						$experts = array_column($entries, 'expert');
+					} else {
+						$experts = (array) ($row[$field] ?? []);
+					}
+					foreach ($experts as $expert) {
 						$id = $expert instanceof WP_Post ? $expert->ID : (is_numeric($expert) ? (int) $expert : 0);
 						if (isset($people[$id])) { $people[$id]['links'][(int) $year] = (int) $year; }
 					}
