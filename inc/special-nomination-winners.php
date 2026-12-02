@@ -26,6 +26,14 @@ function pb_winner_configs() {
 // Keep hidden inputs in the form, but hide both the header and cells, including their width.
 add_action('acf/input/admin_head', function () {
 	echo '<style>th.acf-th[data-key="' . esc_attr(PB_SPECIAL_SNAPSHOT) . '"],td.acf-field[data-key="' . esc_attr(PB_SPECIAL_SNAPSHOT) . '"],th.acf-th[data-key="' . esc_attr(PB_REGULAR_SNAPSHOT) . '"],td.acf-field[data-key="' . esc_attr(PB_REGULAR_SNAPSHOT) . '"]{display:none!important}</style>';
+	$scope = ':is(.acf-field[data-key="' . esc_attr(PB_SPECIAL_ROWS) . '"],.acf-field[data-key="' . esc_attr(PB_REGULAR_ROWS) . '"]) > .acf-input > .acf-repeater > table.acf-table';
+	echo '<style>' . $scope . '{table-layout:fixed;width:100%}'
+		. $scope . ' > thead > tr > th.acf-row-handle:first-child{width:30px;box-sizing:border-box}'
+		. $scope . ' > thead > tr > th.acf-row-handle:last-child{width:36px;box-sizing:border-box}'
+		. $scope . ' > thead > tr > th.acf-th:not([data-type="hidden"]){width:calc(50% - 33px);box-sizing:border-box}'
+		. $scope . ' > tbody > tr > td.acf-field select,'
+		. $scope . ' > tbody > tr > td.acf-field .select2-container{min-width:0;max-width:100%}'
+		. '</style>';
 });
 
 // Even when a caller bypasses form validation, an unmigrated legacy row must not
