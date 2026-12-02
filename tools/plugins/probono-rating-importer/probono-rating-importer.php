@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ProBono 300 — Rating Importer
  * Description: Предварительная проверка и пакетный импорт участников рейтинга из XLSX.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Requires PHP: 7.4
  * License: GPL-2.0-or-later
  */
@@ -21,10 +21,10 @@ function pbri_guard() {
 	if (!pbri_available()) { wp_send_json_error('Недоступны тип записи, таксономия или расширения PHP: SimpleXML, zlib, libxml, mbstring, ZipArchive.', 400); }
 }
 function pbri_norm($value) {
-	return mb_strtolower(preg_replace('/\s+/u', ' ', trim((string) $value)), 'UTF-8');
+	return mb_strtolower(trim(preg_replace('/\s+/u', ' ', (string) $value)), 'UTF-8');
 }
 function pbri_clean($value) {
-	return preg_replace('/\s+/u', ' ', trim(wp_strip_all_tags((string) $value)));
+	return trim(preg_replace('/\s+/u', ' ', wp_strip_all_tags((string) $value)));
 }
 function pbri_draft_slug($year, $name) {
 	return 'pbri-' . hash('sha256', (string) $year . ':' . pbri_norm($name));
@@ -70,6 +70,7 @@ function pbri_headers($row) {
 	$map = [];
 	foreach ($row as $i => $value) {
 		$name = pbri_norm($value);
+		if ($name === 'номинации') { $name = 'номинация'; }
 		if (in_array($name, ['фамилия', 'имя', 'отчество', 'номинация'], true)) {
 			if (isset($map[$name])) { return false; }
 			$map[$name] = $i;
