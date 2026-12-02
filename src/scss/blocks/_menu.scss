@@ -82,7 +82,12 @@
   .menu__sub-menu {
     position: static;
     display: none;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    width: 100%;
     min-width: 0;
+    max-width: 100%;
     margin-top: 10px;
     padding: 0 0 0 20px;
     background: transparent;
@@ -90,6 +95,12 @@
     border-radius: 0;
     opacity: 1;
     visibility: visible;
+    transform: none;
+    overflow-wrap: break-word;
+  }
+
+  .menu__item.menu-item-has-children:hover > .menu__sub-menu,
+  .menu__item.menu-item-has-children:focus-within > .menu__sub-menu {
     transform: none;
   }
 
