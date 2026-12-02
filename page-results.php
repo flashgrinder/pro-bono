@@ -154,6 +154,7 @@
 
 
 <?php if( have_rows('result-blocks-special')): ?>
+<?php $special_page_id = get_the_ID(); ?>
 <section class="experts experts--winners b-padding-70">
 	<div class="experts__body container">
 		<h3 class="experts__heading title title--big title--primary title--w-bold title--indent text-center">
@@ -168,8 +169,8 @@
 							<?= get_sub_field('title_special'); ?>
 						</h4>
 							<div class="experts__items" style="margin-top: 0">
-								<?php $experts_special = get_sub_field('experts_special'); ?>
-								<?php foreach( $experts_special as $post): ?>
+								<?php $special_entries = pb_special_entries($special_page_id, get_row_index() - 1, get_sub_field('experts_special'), get_sub_field('special_winners')); ?>
+								<?php foreach( $special_entries as $special_entry): $post = $special_entry['expert']; ?>
 									<?php setup_postdata($post); ?>
 									<div class="experts__item white-bg js-expert-item">
 										<div class="experts__item-pic">
@@ -184,10 +185,8 @@
 												Нажмите на карточку, чтобы посмотреть цитату эксперта
 											</div>
 											<?php
-												$categories = get_the_terms($post->ID, 'cats_experts');
-
-												if( $categories[0] ) {
-													echo '<div class="experts__item-tag tag text text--tiny text--primary text--w-medium text-center">' . $categories[0]->name . '</div>';
+												if( $special_entry['label'] !== '' ) {
+													echo '<div class="experts__item-tag tag text text--tiny text--primary text--w-medium text-center">' . esc_html($special_entry['label']) . '</div>';
 												}
 											?>
 										</div>
