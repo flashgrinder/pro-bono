@@ -340,6 +340,27 @@
             "selected": 0
         },
         {
+            "key": "field_693c0012a8b1c",
+            "label": "Заголовок",
+            "name": "special_nominations_title",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
             "key": "field_686fc8b5be620",
             "label": "Победители специальных номинаций",
             "name": "result-blocks-special",
@@ -587,5 +608,5 @@
     "description": "Настройки - Результаты рейтинга",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1796112000
+    "modified": 1796201436
 }

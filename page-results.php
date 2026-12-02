@@ -157,7 +157,8 @@
 <section class="experts experts--winners b-padding-70">
 	<div class="experts__body container">
 		<h3 class="experts__heading title title--big title--primary title--w-bold title--indent text-center">
-			Победители специальных номинаций
+			<?php $special_nominations_title = trim((string) get_field('special_nominations_title')); ?>
+			<?php echo esc_html($special_nominations_title !== '' ? $special_nominations_title : 'Победители специальных номинаций'); ?>
 		</h3>
 		<?php while( have_rows('result-blocks-special')) : the_row(); ?>
 
