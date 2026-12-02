@@ -93,15 +93,16 @@
 		<?php endif; ?>
 		<?php if( have_rows('result-blocks')): ?>
 			<?php $regular_page_id = get_the_ID(); ?>
+			<div class="experts__nomination-grid">
 			<?php while( have_rows('result-blocks')) : the_row(); ?>
 
 				<?php if( get_row_layout() == 'result-block_achievements' ): ?>
-					<div class="experts__achievements">
+					<?php $regular_entries = pb_winner_entries('regular', $regular_page_id, get_row_index() - 1, get_sub_field('achievements_man'), get_sub_field('nomination_winners')); ?>
+					<div class="experts__achievements" data-columns="<?php echo esc_attr(min(4, max(1, count($regular_entries)))); ?>">
 						<h4 class="experts__result-name text text--medium text--primary text--w-medium">
 							<?= get_sub_field('achievements_title'); ?>
 						</h4>
 						<div class="experts__items">
-							<?php $regular_entries = pb_winner_entries('regular', $regular_page_id, get_row_index() - 1, get_sub_field('achievements_man'), get_sub_field('nomination_winners')); ?>
 							<?php if( $regular_entries ):
 								foreach( $regular_entries as $regular_entry): $post = $regular_entry['expert']; ?>
 									<?php setup_postdata($post); ?>
@@ -149,6 +150,7 @@
 				<?php endif; ?>
 
 			<?php endwhile; ?>
+			</div>
 		<?php endif; ?>
 	</div>
 </section>
@@ -162,15 +164,16 @@
 			<?php $special_nominations_title = trim((string) get_field('special_nominations_title')); ?>
 			<?php echo esc_html($special_nominations_title !== '' ? $special_nominations_title : 'Победители специальных номинаций'); ?>
 		</h3>
+		<div class="experts__nomination-grid">
 		<?php while( have_rows('result-blocks-special')) : the_row(); ?>
 
 			<?php if( get_row_layout() == 'result-block_special' ): ?>
-					<div class="experts__achievements" style="margin-top: 60px" style="display:none;">
+					<?php $special_entries = pb_special_entries($special_page_id, get_row_index() - 1, get_sub_field('experts_special'), get_sub_field('special_winners')); ?>
+					<div class="experts__achievements" data-columns="<?php echo esc_attr(min(4, max(1, count($special_entries)))); ?>" style="margin-top: 60px" style="display:none;">
 						<h4 class="experts__result-name text text--medium text--primary text--w-medium">
 							<?= get_sub_field('title_special'); ?>
 						</h4>
 							<div class="experts__items" style="margin-top: 0">
-								<?php $special_entries = pb_special_entries($special_page_id, get_row_index() - 1, get_sub_field('experts_special'), get_sub_field('special_winners')); ?>
 								<?php foreach( $special_entries as $special_entry): $post = $special_entry['expert']; ?>
 									<?php setup_postdata($post); ?>
 									<div class="experts__item white-bg js-expert-item">
@@ -221,6 +224,7 @@
 			<?php endif; ?>
 
 		<?php endwhile; ?>
+		</div>
 	</div>
 </section>
 <?php endif;?>

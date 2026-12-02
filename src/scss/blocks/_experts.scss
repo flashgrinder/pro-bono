@@ -250,6 +250,70 @@
 	}
 }
 
+/* Nomination groups follow the same card grid in both result blocks. */
+.experts__nomination-grid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 60px 20px;
+	margin-top: 60px;
+
+	@include to(1500px) {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+	@include tablet {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 32px 20px;
+		margin-top: 32px;
+	}
+	@include mobile {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+.experts__nomination-grid .experts__achievements {
+	--nomination-columns: 1;
+	grid-column: span var(--nomination-columns);
+	min-width: 0;
+	margin-top: 0 !important;
+
+	&[data-columns="2"] { --nomination-columns: 2; }
+	&[data-columns="3"] { --nomination-columns: 3; }
+	&[data-columns="4"] { --nomination-columns: 4; }
+
+	@include to(1500px) {
+		&[data-columns="4"] { --nomination-columns: 3; }
+	}
+	@include tablet {
+		&[data-columns="3"], &[data-columns="4"] { --nomination-columns: 2; }
+	}
+	@include mobile {
+		&[data-columns] { --nomination-columns: 1; }
+	}
+}
+
+.experts.experts--results .experts__nomination-grid .experts__items,
+.experts.experts--winners .experts__nomination-grid .experts__items {
+	grid-template-columns: repeat(var(--nomination-columns), minmax(0, 1fr));
+	margin-top: 0;
+}
+
+.experts.experts--winners .experts__nomination-grid .experts__items {
+	padding-bottom: 20px;
+}
+
+.experts__nomination-grid .experts__item,
+.experts__nomination-grid .experts__result-name {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.experts__nomination-grid .experts__item.is-active .experts__item-phrase {
+	position: relative;
+	left: auto;
+	bottom: auto;
+	transform: none;
+}
+
 /* Experts-cases */
 .experts.experts--cases {
 	@include tablet {
