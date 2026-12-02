@@ -30,7 +30,8 @@ add_action('acf/input/admin_head', function () {
 	echo '<style>' . $scope . '{table-layout:fixed;width:100%}'
 		. $scope . ' > thead > tr > th.acf-row-handle:first-child{width:30px;box-sizing:border-box}'
 		. $scope . ' > thead > tr > th.acf-row-handle:last-child{width:36px;box-sizing:border-box}'
-		. $scope . ' > thead > tr > th.acf-th:not([data-type="hidden"]){width:calc(50% - 33px);box-sizing:border-box}'
+		// ACF recalculates table headers on load and refresh and writes an inline width.
+		. $scope . ' > thead > tr > th.acf-th:not([data-type="hidden"]){width:calc(50% - 33px)!important;box-sizing:border-box}'
 		. $scope . ' > tbody > tr > td.acf-field select,'
 		. $scope . ' > tbody > tr > td.acf-field .select2-container{min-width:0;max-width:100%}'
 		. '</style>';
