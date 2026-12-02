@@ -92,6 +92,7 @@
 			</p>
 		<?php endif; ?>
 		<?php if( have_rows('result-blocks')): ?>
+			<?php $regular_page_id = get_the_ID(); ?>
 			<?php while( have_rows('result-blocks')) : the_row(); ?>
 
 				<?php if( get_row_layout() == 'result-block_achievements' ): ?>
@@ -100,9 +101,9 @@
 							<?= get_sub_field('achievements_title'); ?>
 						</h4>
 						<div class="experts__items">
-							<?php $experts_objects = get_sub_field('achievements_man'); ?>
-							<?php if( $experts_objects ):
-								foreach( $experts_objects as $post): ?>
+							<?php $regular_entries = pb_winner_entries('regular', $regular_page_id, get_row_index() - 1, get_sub_field('achievements_man'), get_sub_field('nomination_winners')); ?>
+							<?php if( $regular_entries ):
+								foreach( $regular_entries as $regular_entry): $post = $regular_entry['expert']; ?>
 									<?php setup_postdata($post); ?>
 									<div class="experts__item white-bg js-expert-item">
 										<div class="experts__item-pic">

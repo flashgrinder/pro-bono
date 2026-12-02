@@ -311,6 +311,52 @@
                             "bidirectional": 0,
                             "ui": 1,
                             "bidirectional_target": []
+                        },
+                        {
+                            "key": "field_693c0040a8b1c",
+                            "label": "Победители и номинации",
+                            "name": "nomination_winners",
+                            "type": "repeater",
+                            "instructions": "Укажите номинацию для каждого победителя в этом рейтинге.",
+                            "required": 0,
+                            "layout": "table",
+                            "pagination": 0,
+                            "button_label": "Добавить победителя",
+                            "sub_fields": [
+                                {
+                                    "key": "field_693c0041a8b1c",
+                                    "label": "Эксперт",
+                                    "name": "expert",
+                                    "type": "post_object",
+                                    "required": 1,
+                                    "post_type": ["experts"],
+                                    "return_format": "object",
+                                    "multiple": 0,
+                                    "allow_null": 0,
+                                    "ui": 1
+                                },
+                                {
+                                    "key": "field_693c0042a8b1c",
+                                    "label": "Номинация",
+                                    "name": "nomination",
+                                    "type": "taxonomy",
+                                    "required": 0,
+                                    "taxonomy": "cats_experts",
+                                    "field_type": "select",
+                                    "return_format": "id",
+                                    "add_term": 0,
+                                    "save_terms": 0,
+                                    "load_terms": 0,
+                                    "allow_null": 1
+                                },
+                                {
+                                    "key": "field_693c0043a8b1c",
+                                    "label": "Снимок номинации",
+                                    "name": "nomination_snapshot",
+                                    "type": "hidden",
+                                    "default_value": ""
+                                }
+                            ]
                         }
                     ],
                     "min": "",
@@ -654,5 +700,5 @@
     "description": "Настройки - Результаты рейтинга",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1796235000
+    "modified": 1796240000
 }
