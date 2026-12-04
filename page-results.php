@@ -113,7 +113,8 @@
 													'alt'   => get_the_title()
 												];
 
-												echo get_the_post_thumbnail( $post->ID, 'full', $default_attr );
+												$expert_photo = get_the_post_thumbnail( $post->ID, 'full', $default_attr );
+												echo $expert_photo ?: '<img src="' . esc_url( get_stylesheet_directory_uri() . '/assets/expert-placeholder.svg' ) . '" alt="">';
 											?>
 											<div class="experts__item-tooltip text text--tiny text--primary text--w-medium text-center">
 												Нажмите на карточку, чтобы посмотреть цитату эксперта
@@ -183,7 +184,8 @@
 													'alt'   => get_the_title()
 												];
 
-												echo get_the_post_thumbnail( $post->ID, 'full', $default_attr );
+												$expert_photo = get_the_post_thumbnail( $post->ID, 'full', $default_attr );
+												echo $expert_photo ?: '<img src="' . esc_url( get_stylesheet_directory_uri() . '/assets/expert-placeholder.svg' ) . '" alt="">';
 											?>
 											<div class="experts__item-tooltip text text--tiny text--primary text--w-medium text-center">
 												Нажмите на карточку, чтобы посмотреть цитату эксперта
