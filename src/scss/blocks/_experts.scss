@@ -63,6 +63,19 @@
 	box-shadow: 2px 10px 35px 0 #1C242814;
 }
 
+.experts__item--static {
+	cursor: default;
+}
+
+.experts__item--static:hover {
+	box-shadow: none;
+}
+
+.experts__item.experts__item--static:not(.is-active):hover .experts__item-pic picture,
+.experts__item.experts__item--static:not(.is-active):hover .experts__item-pic img {
+	transform: none;
+}
+
 .experts__item.is-active .experts__item-pic {
 	transform: translateY(calc(-100% + 300px)) scale(.25);
 	@include mobile {
@@ -84,7 +97,7 @@
 .experts__item.is-active .experts__item-phrase {
 	opacity: 1;
 	visibility: visible;
-	transform: translate(-50%, 0);
+	transform: translateY(0);
 }
 
 .experts__item.is-active .experts__item-tooltip {
@@ -105,13 +118,25 @@
 
 .experts__item-phrase {
 	position: absolute;
-	left: 50%;
-	transform: translate(-50%, 100px);
-	bottom: 50px;
+	left: 0;
+	top: var(--expert-quote-top, 100%);
+	bottom: 20px;
+	transform: translateY(12px);
 	width: 100%;
 	padding: 0 30px;
 	opacity: 0;
 	visibility: hidden;
+	overflow-y: auto;
+	overflow-wrap: break-word;
+	overscroll-behavior: contain;
+	-webkit-overflow-scrolling: touch;
+	scrollbar-width: thin;
+	scrollbar-color: #bfc2c0 transparent;
+	transition: opacity var(--hover-time) ease-in-out,
+		visibility var(--hover-time) ease-in-out,
+		transform var(--hover-time) ease-in-out;
+	&::-webkit-scrollbar { width: 5px; }
+	&::-webkit-scrollbar-thumb { background: #bfc2c0; border-radius: 5px; }
 	@include mobile {
 		padding: 0 15px;
 		font-size: 16px;
@@ -209,6 +234,13 @@
 	opacity: 0;
 	visibility: hidden;
 	transform: translateX(-100%);
+}
+
+.experts__item--static:not(.is-active):hover .experts__item-tag {
+	left: 20px;
+	opacity: 1;
+	visibility: visible;
+	transform: none;
 }
 
 /* Experts-results */
@@ -337,13 +369,6 @@
 .experts__nomination-grid .experts__result-name {
 	min-width: 0;
 	overflow-wrap: anywhere;
-}
-
-.experts__nomination-grid .experts__item.is-active .experts__item-phrase {
-	position: relative;
-	left: auto;
-	bottom: auto;
-	transform: none;
 }
 
 /* Experts-cases */

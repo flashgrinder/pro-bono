@@ -106,7 +106,8 @@
 							<?php if( $regular_entries ):
 								foreach( $regular_entries as $regular_entry): $post = $regular_entry['expert']; ?>
 									<?php setup_postdata($post); ?>
-									<div class="experts__item white-bg js-expert-item">
+									<?php $expert_quote = get_field('expert_quote'); $has_quote = pro_bono_expert_has_quote($expert_quote); ?>
+									<div class="experts__item white-bg <?php echo $has_quote ? 'js-expert-item' : 'experts__item--static'; ?>">
 										<div class="experts__item-pic">
 											<?php
 												$default_attr = [
@@ -116,9 +117,9 @@
 												$expert_photo = get_the_post_thumbnail( $post->ID, 'full', $default_attr );
 												echo $expert_photo ?: '<img src="' . esc_url( get_stylesheet_directory_uri() . '/assets/expert-placeholder.svg' ) . '" alt="">';
 											?>
-											<div class="experts__item-tooltip text text--tiny text--primary text--w-medium text-center">
+											<?php if ($has_quote) : ?><div class="experts__item-tooltip text text--tiny text--primary text--w-medium text-center">
 												Нажмите на карточку, чтобы посмотреть цитату эксперта
-											</div>
+											</div><?php endif; ?>
 										</div>
 										<div class="experts__item-info">
 											<div class="experts__item-name text text--primary text--w-bold">
@@ -139,9 +140,9 @@
 												</a>
 											<?php endif;?>
 										</div>
-										<div class="experts__item-phrase text text--pre-medium text--primary text--w-medium text-center">
+										<?php if ($has_quote) : ?><div class="experts__item-phrase text text--pre-medium text--primary text--w-medium text-center" tabindex="0">
 											“<?php the_field('expert_quote'); ?>”
-										</div>
+										</div><?php endif; ?>
 									</div>
 								<?php endforeach; ?>
 								<?php wp_reset_postdata(); ?>
@@ -177,7 +178,8 @@
 							<div class="experts__items" style="margin-top: 0">
 								<?php foreach( $special_entries as $special_entry): $post = $special_entry['expert']; ?>
 									<?php setup_postdata($post); ?>
-									<div class="experts__item white-bg js-expert-item">
+									<?php $expert_quote = get_field('expert_quote'); $has_quote = pro_bono_expert_has_quote($expert_quote); ?>
+									<div class="experts__item white-bg <?php echo $has_quote ? 'js-expert-item' : 'experts__item--static'; ?>">
 										<div class="experts__item-pic">
 											<?php
 												$default_attr = [
@@ -187,9 +189,9 @@
 												$expert_photo = get_the_post_thumbnail( $post->ID, 'full', $default_attr );
 												echo $expert_photo ?: '<img src="' . esc_url( get_stylesheet_directory_uri() . '/assets/expert-placeholder.svg' ) . '" alt="">';
 											?>
-											<div class="experts__item-tooltip text text--tiny text--primary text--w-medium text-center">
+											<?php if ($has_quote) : ?><div class="experts__item-tooltip text text--tiny text--primary text--w-medium text-center">
 												Нажмите на карточку, чтобы посмотреть цитату эксперта
-											</div>
+											</div><?php endif; ?>
 											<?php
 												if( $special_entry['label'] !== '' ) {
 													echo '<div class="experts__item-tag tag text text--tiny text--primary text--w-medium text-center">' . esc_html($special_entry['label']) . '</div>';
@@ -215,9 +217,9 @@
 												</a>
 											<?php endif;?>
 										</div>
-										<div class="experts__item-phrase text text--pre-medium text--primary text--w-medium text-center">
+										<?php if ($has_quote) : ?><div class="experts__item-phrase text text--pre-medium text--primary text--w-medium text-center" tabindex="0">
 											“<?php the_field('expert_quote'); ?>”
-										</div>
+										</div><?php endif; ?>
 									</div>
 								<?php endforeach; ?>
 								<?php wp_reset_postdata(); ?>

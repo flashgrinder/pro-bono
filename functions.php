@@ -18,5 +18,7 @@
 	include_once(__DIR__ . '/inc/expert-rating-years.php');
 	/* Per-rating special nomination winners */
 	include_once(__DIR__ . '/inc/special-nomination-winners.php');
+	/* Expert card quote availability */
+	include_once(__DIR__ . '/inc/expert-card.php');
 	/* Taxonomies */
 	include_once(__DIR__ . '/inc/taxonomies.php');
